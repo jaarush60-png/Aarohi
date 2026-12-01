@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Arohi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-center: #4a0714;
+      --bg-edge: #120104;
+      --card-bg: rgba(30, 3, 9, 0.72);
+      --card-border: rgba(244, 194, 194, 0.22);
+      --text-main: #fff5f5;
+      --text-soft: #f3d1d4;
+      --rose-gold: #f5b7b1;
+      --crimson-accent: #c9184a;
+      --crimson-bright: #ff4d6d;
+      --gold: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-edge) 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Falling Rose Petals Container */
+    #petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      background: linear-gradient(135deg, #d90429, #800f2f);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.75;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(115vh) rotate(540deg) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* Screen Transitions */
+    .screen {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 640px;
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= SCREEN 1: GIFT BOX INTRO ================= */
+    .intro-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--rose-gold);
+      margin-bottom: 48px;
+      letter-spacing: 0.5px;
+    }
+
+    .gift-wrapper {
+      cursor: pointer;
+      position: relative;
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBox 3s ease-in-out infinite;
+      transition: transform 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-wrapper:hover {
+      transform: scale(1.06);
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 77, 109, 0.35) 0%, transparent 70%);
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 110px;
+      height: 90px;
+      background: linear-gradient(145deg, #a4133c, #590d22);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+    }
+
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(90deg, #e0a938, #ffd166, #e0a938);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: -22px;
+      left: -8px;
+      width: 126px;
+      height: 26px;
+      background: linear-gradient(145deg, #c9184a, #800f2f);
+      border-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: left bottom;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(90deg, #e0a938, #ffd166, #e0a938);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 22px;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 22px;
+      border: 4px solid #ffd166;
+      border-radius: 50% 50% 0 50%;
+      top: 0;
+    }
+
+    .gift-bow::before {
+      left: 0;
+      transform: rotate(-15deg);
+    }
+
+    .gift-bow::after {
+      right: 0;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+    }
+
+    .gift-wrapper.opened .gift-lid {
+      transform: rotate(-35deg) translateY(-25px);
+    }
+
+    .tap-hint {
+      margin-top: 32px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      opacity: 0.85;
+      animation: pulseText 2s infinite;
+    }
+
+    @keyframes floatBox {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ================= SCREEN 2: LETTER ================= */
+    .letter-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      width: 100%;
+    }
+
+    .rose-emblem {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 4px 12px rgba(255, 77, 109, 0.45));
+    }
+
+    .letter-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.15;
+    }
+
+    .letter-heading span {
+      color: var(--rose-gold);
+      font-style: italic;
+    }
+
+    .letter-body {
+      text-align: left;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .letter-para {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .letter-para.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .highlight {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .signature {
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--rose-gold);
+      text-align: right;
+    }
+
+    .btn-primary {
+      margin-top: 28px;
+      padding: 14px 32px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: #fff;
+      background: linear-gradient(135deg, #c9184a, #800f2f);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(201, 24, 74, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.8s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .btn-primary.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(255, 77, 109, 0.55);
+    }
+
+    /* ================= SCREEN 3: BIRTHDAY CAKE ================= */
+    .cake-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .cake-sub {
+      color: var(--rose-gold);
+      font-size: 0.95rem;
+      margin-bottom: 50px;
+    }
+
+    .cake-stage {
+      position: relative;
+      width: 260px;
+      height: 230px;
+      margin: 10px auto 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .plate {
+      width: 260px;
+      height: 14px;
+      background: linear-gradient(90deg, #d8d8d8, #ffffff, #d8d8d8);
+      border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .tier-bottom {
+      width: 210px;
+      height: 75px;
+      background: linear-gradient(180deg, #720926 0%, #4c0519 100%);
+      border-radius: 12px 12px 4px 4px;
+      position: relative;
+      margin-bottom: -4px;
+      box-shadow: inset 0 -8px 15px rgba(0,0,0,0.35);
+      border-top: 6px solid #fff0f3;
+    }
+
+    .tier-top {
+      width: 150px;
+      height: 62px;
+      background: linear-gradient(180deg, #9e1137 0%, #6b0823 100%);
+      border-radius: 12px 12px 2px 2px;
+      position: relative;
+      margin-bottom: -2px;
+      border-top: 6px solid #fff0f3;
+    }
+
+    /* Decorative Frosting Drips */
+    .drips {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .drip {
+      width: 16px;
+      height: 18px;
+      background: #fff0f3;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .drip:nth-child(even) {
+      height: 25px;
+    }
+
+    /* Candles */
+    .candles {
+      display: flex;
+      gap: 24px;
+      margin-bottom: -2px;
+      z-index: 3;
+    }
+
+    .candle {
+      width: 10px;
+      height: 38px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 4px,
+        #ff758f 4px,
+        #ff758f 8px
+      );
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #222;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(circle at 50% 80%, #fff 10%, #ffd166 50%, #ff6b00 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px #ffd166, 0 0 28px #ff8800;
+      animation: flicker 0.18s infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    .smoke {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.puff {
+      animation: smokeRise 1.4s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.07) rotate(2deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.7; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-30%, -35px) scale(2.5); }
+    }
+
+    .wish-btn {
+      margin-top: 12px;
+      padding: 13px 28px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #2b030c;
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .wish-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .final-wish-note {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .final-wish-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (max-width: 480px) {
+      .letter-card {
+        padding: 28px 20px;
+      }
+      .letter-heading {
+        font-size: 1.95rem;
+      }
+      .letter-body {
+        font-size: 0.93rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Rose Petals -->
+  <div id="petals-container"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Optional Background Music (Add music.mp3 in same folder if desired) -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ================= PAGE 1: INTRO ================= -->
+  <section id="screen-intro" class="screen active visible">
+    <p class="intro-subtitle">A little something made just for you, Arohi...</p>
+
+    <div class="gift-wrapper" id="gift-trigger" role="button" tabindex="0" aria-label="Open gift box">
+      <div class="gift-glow"></div>
+      <div class="gift-box">
+        <div class="gift-lid">
+          <div class="gift-bow"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tap-hint">Tap the gift to open</p>
+  </section>
+
+  <!-- ================= PAGE 2: THE LETTER ================= -->
+  <section id="screen-letter" class="screen">
+    <div class="letter-card">
+      <!-- Minimal Red Rose SVG -->
+      <svg class="rose-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 38C32 48 31 56 30 61" stroke="#4a7c59" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M31 48C25 46 21 48 20 51C24 52 28 51 31 48Z" fill="#4a7c59"/>
+        <path d="M32 44C38 41 42 43 44 46C39 48 35 47 32 44Z" fill="#4a7c59"/>
+        <path d="M32 10C23 10 17 17 18 26C19 34 25 39 32 39C39 39 45 34 46 26C47 17 41 10 32 10Z" fill="#9e1137"/>
+        <path d="M32 13C26 13 22 18 23 25C24 31 28 35 32 35C36 35 40 31 41 25C42 18 38 13 32 13Z" fill="#c9184a"/>
+        <path d="M32 16C28 16 26 19 26.5 23.5C27 27.5 29.5 30 32 30C34.5 30 37 27.5 37.5 23.5C38 19 36 16 32 16Z" fill="#ff4d6d"/>
+        <path d="M29 21C30.5 19.5 33.5 19.5 35 21C34 23 30 23 29 21Z" fill="#ffb3c1"/>
+      </svg>
+
+      <h1 class="letter-heading">Happy Birthday, <span>Arohi</span></h1>
+
+      <!-- LETTER MESSAGE (Feel free to customize any line below) -->
+      <div class="letter-body" id="letter-paragraphs">
+        <p class="letter-para">
+          Happy birthday Aaru ik aapke liye ye bohot bekar din hoga to i made this kyuki me dont like my friends sad sad😼
+        </p>
+        <p class="letter-para">
+          I don’t think you always realize how inspiring you are, so I wanted to put it into words today: <span class="highlight">you are genuinely the strongest girl I know.</span>
+        </p>
+        <p class="letter-para">
+          I’ve seen how much you’ve had to carry, and I have so much respect for the way you kept going, kept standing back up, and kept living even when life threw more problems at you than anyone should have to deal with. You didn’t let any of it break your heart or make you cold.
+        </p>
+        <p class="letter-para">
+          <span class="highlight">I’m really proud of you, Aaru</span>—not just for surviving the hard days, but for the person you’ve become through all of them. You deserve peace, real happiness, and a year that treats you gently and I'll pray you heal from all the bad things and find happiness. And pleasee aaj enjoyy karne ki koshishh karnaa okiii😤😤 
+        </p>
+        <p class="letter-para signature">
+          — barbaad aadmi😼
+        </p>
+      </div>
+
+      <button class="btn-primary" id="open-cake-btn">Open Your Gift</button>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 3: CAKE FINALE ================= -->
+  <section id="screen-cake" class="screen">
+    <h2 class="cake-title">Make a Wish, Arohi</h2>
+    <p class="cake-sub" id="cake-instruction">Tap the button below to blow out your candles</p>
+
+    <div class="cake-stage">
+      <!-- Candles -->
+      <div class="candles" id="candles-group">
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+      </div>
+
+      <!-- Top Tier -->
+      <div class="tier-top">
+        <div class="drips">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Tier -->
+      <div class="tier-bottom">
+        <div class="drips">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+      </div>
+
+      <!-- Plate -->
+      <div class="plate"></div>
+    </div>
+
+    <button class="wish-btn" id="blow-btn">Blow the Candles</button>
+
+    <p class="final-wish-note" id="final-note">
+      May every wish you made today come true. Happy Birthday once again! 🌹
+    </p>
+  </section>
+
+  <script>
+    // 1. Generate Falling Rose Petals
+    const petalsContainer = document.getElementById('petals-container');
+    const petalCount = 24;
+
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      
+      const size = Math.random() * 12 + 10;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.8}px`;
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.animationDuration = `${Math.random() * 7 + 7}s`;
+      petal.style.animationDelay = `${Math.random() * 8}s`;
+      
+      petalsContainer.appendChild(petal);
+    }
+
+    // Helper: Smooth Screen Transition
+    function switchScreen(fromId, toId, callback) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+
+      fromEl.classList.remove('visible');
+      setTimeout(() => {
+        fromEl.classList.remove('active');
+        toEl.classList.add('active');
+        // Force reflow
+        void toEl.offsetWidth;
+        toEl.classList.add('visible');
+        if (callback) callback();
+      }, 750);
+    }
+
+    // 2. Page 1 -> Page 2 Interaction
+    const giftTrigger = document.getElementById('gift-trigger');
+    const bgMusic = document.getElementById('bg-music');
+    let giftOpened = false;
+
+    function openGiftBox() {
+      if (giftOpened) return;
+      giftOpened = true;
+
+      giftTrigger.classList.add('opened');
+
+      // Try playing background music if music.mp3 exists
+      bgMusic.play().catch(() => {
+        // Silently ignore if no audio file is present
+      });
+
+      setTimeout(() => {
+        switchScreen('screen-intro', 'screen-letter', revealLetter);
+      }, 650);
+    }
+
+    giftTrigger.addEventListener('click', openGiftBox);
+    giftTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openGiftBox();
+    });
+
+    // Reveal Letter Paragraphs Sequentially
+    function revealLetter() {
+      const paras = document.querySelectorAll('.letter-para');
+      const nextBtn = document.getElementById('open-cake-btn');
+
+      paras.forEach((p, index) => {
+        setTimeout(() => {
+          p.classList.add('show');
+        }, index * 850);
+      });
+
+      setTimeout(() => {
+        nextBtn.classList.add('show');
+      }, paras.length * 850 + 300);
+    }
+
+    // 3. Page 2 -> Page 3 Interaction
+    const openCakeBtn = document.getElementById('open-cake-btn');
+    openCakeBtn.addEventListener('click', () => {
+      switchScreen('screen-letter', 'screen-cake');
+    });
+
+    // 4. Blow Out Candles + Confetti Celebration
+    const blowBtn = document.getElementById('blow-btn');
+    const candlesGroup = document.getElementById('candles-group');
+    let blownOut = false;
+
+    function blowCandles() {
+      if (blownOut) return;
+      blownOut = true;
+
+      const flames = document.querySelectorAll('.flame');
+      const smokes = document.querySelectorAll('.smoke');
+
+      flames.forEach((flame) => flame.classList.add('out'));
+      smokes.forEach((smoke) => smoke.classList.add('puff'));
+
+      blowBtn.style.display = 'none';
+      document.getElementById('cake-instruction').textContent = 'Wish locked in!';
+      document.getElementById('final-note').classList.add('show');
+
+      launchConfetti();
+    }
+
+    blowBtn.addEventListener('click', blowCandles);
+    candlesGroup.addEventListener('click', blowCandles);
+
+    // Lightweight Confetti Effect
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffd166', '#ff4d6d', '#fff0f3', '#f5b7b1', '#c9184a'];
+      const pieces = [];
+
+      for (let i = 0; i < 110; i++) {
+        pieces.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2 + 40,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.7) * 15,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+
+      let frame = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rotation += p.rotSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 160) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+  </script>
+</body>
+</html>
